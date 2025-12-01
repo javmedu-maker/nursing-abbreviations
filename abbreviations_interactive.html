@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursing Education Abbreviations & Acronyms - Interactive Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .controls {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 1.2em;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .abbreviations-list {
+            padding: 30px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .abbr-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .abbr-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .abbr-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .abbr-term {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .abbr-category {
+            background: #e7f0ff;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .abbr-full {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .abbr-definition {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .no-results-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .alphabet-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            justify-content: center;
+        }
+
+        .alphabet-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid #dee2e6;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .alphabet-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .alphabet-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .alphabet-btn.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .filter-buttons {
+                justify-content: center;
+            }
+
+            .alphabet-nav {
+                gap: 3px;
+            }
+
+            .alphabet-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.85em;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Nursing Education Reference Guide</h1>
+            <p>Abbreviations & Acronyms for ELL Research & Education</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalCount">88</div>
+                <div class="stat-label">Total Terms</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="displayCount">88</div>
+                <div class="stat-label">Displayed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="categoryCount">8</div>
+                <div class="stat-label">Categories</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search abbreviations, full terms, or definitions...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-category="all">All Terms</button>
+                <button class="filter-btn" data-category="Organizations">Organizations</button>
+                <button class="filter-btn" data-category="Degrees & Certifications">Degrees & Certifications</button>
+                <button class="filter-btn" data-category="Language & Learning">Language & Learning</button>
+                <button class="filter-btn" data-category="Assessments & Testing">Assessments & Testing</button>
+                <button class="filter-btn" data-category="Teaching Frameworks">Teaching Frameworks</button>
+                <button class="filter-btn" data-category="Research & Databases">Research & Databases</button>
+                <button class="filter-btn" data-category="Legislation & Policy">Legislation & Policy</button>
+                <button class="filter-btn" data-category="Other">Other</button>
+            </div>
+        </div>
+
+        <div class="alphabet-nav" id="alphabetNav"></div>
+
+        <div class="abbreviations-list" id="abbreviationsList"></div>
+    </div>
+
+    <script>
+        const abbreviations = [
+            {abbr: "AAC&U", full: "American Association of Colleges and Universities", def: "A non-profit membership organization dedicated to improving the quality, equity, and public standing of undergraduate liberal education in the United States and globally.", category: "Organizations"},
+            {abbr: "ACEN", full: "Accreditation Commission for Education in Nursing", def: "Established and widely recognized, ACEN accredits all levels of nursing education — from practical/vocational nursing to doctoral programs.", category: "Organizations"},
+            {abbr: "ADN", full: "Associate Degree in Nursing", def: "An entry-level nursing degree.", category: "Degrees & Certifications"},
+            {abbr: "AHU", full: "Al-Hussein Bin Talal University", def: "University located in Ma'an Governorate in Jordan", category: "Organizations"},
+            {abbr: "ANA", full: "American Nurses Association", def: "A professional organization that represents the interests of registered nurses (RNs) across the United States. It plays a vital role in shaping healthcare policy, setting standards for nursing practice, and advocating for the rights and welfare of nurses.", category: "Organizations"},
+            {abbr: "ANOVA", full: "Analysis of Variance", def: "A statistical method used to compare the means of three or more groups to determine if at least one group mean is significantly different from the others.", category: "Research & Databases"},
+            {abbr: "ATLAS.ti", full: "ATLAST + text interpretation", def: "A powerful software tool used for qualitative data analysis. It's designed to help researchers systematically analyze large volumes of textual, graphical, audio, or video data.", category: "Research & Databases"},
+            {abbr: "BAME", full: "Black, Asian, and Minority Ethnic", def: "A term primarily used in the United Kingdom to refer collectively to non-White ethnic groups.", category: "Other"},
+            {abbr: "BICS", full: "Basic Interpersonal Communication Skills", def: "A concept developed by linguist Jim Cummins to describe one of the two types of language proficiency that English learners (and other second-language learners) develop.", category: "Language & Learning"},
+            {abbr: "BSN", full: "Bachelor of Science in Nursing", def: "An entry-level nursing degree.", category: "Degrees & Certifications"},
+            {abbr: "CALD", full: "Culturally and Linguistically Diverse", def: "Refers to individuals from non-dominant cultural or language backgrounds working or studying in healthcare.", category: "Language & Learning"},
+            {abbr: "CALP", full: "Cognitive Academic Language Proficiency", def: "Language proficiency needed for academic success.", category: "Language & Learning"},
+            {abbr: "CASP", full: "Critical Appraisal Skills Programme", def: "A widely used framework and set of tools designed to help researchers, educators, healthcare professionals, and students systematically evaluate the quality and trustworthiness of research studies, especially in healthcare and education.", category: "Research & Databases"},
+            {abbr: "CBE", full: "Competency Based Education", def: "An educational model that focuses on students demonstrating mastery of specific skills or knowledge—called competencies—rather than progressing based on time spent in class.", category: "Teaching Frameworks"},
+            {abbr: "CCSSO", full: "Council of Chief State School Officers", def: "A non-partisan, non-profit organization in the United States composed of public officials who lead departments of elementary and secondary education in the US.", category: "Organizations"},
+            {abbr: "CEFI", full: "Comprehensive Executive Function Inventory", def: "A standardized behavior rating scale used to assess executive function strengths and weaknesses in children and adolescents, typically between the ages of 5 to 18 years.", category: "Assessments & Testing"},
+            {abbr: "CINAHL", full: "Cumulative Index to Nursing and Allied Health Literature", def: "A comprehensive research database that provides access to a wide range of literature related to nursing, allied health, biomedicine, and healthcare.", category: "Research & Databases"},
+            {abbr: "CLD", full: "Culturally and Linguistically Diverse", def: "Learners from varied ethnic, cultural, and language backgrounds, often including English language learners.", category: "Language & Learning"},
+            {abbr: "CLE", full: "Clinical Learning Environment", def: "The setting and conditions under which nursing students engage in clinical practice, including supervision, feedback, and team dynamics.", category: "Teaching Frameworks"},
+            {abbr: "CLES + T", full: "Clinical Learning Environment, Supervision, and Nurse Teacher", def: "A widely used framework and evaluation tool in nursing education designed to assess the quality of the clinical learning environment from the perspective of nursing students.", category: "Teaching Frameworks"},
+            {abbr: "CLT", full: "Communicative Language Teaching", def: "A teaching approach that emphasizes interaction and communication as both the means and goal of learning a language with a focus on real-life communication, fluency, and student-centered learning.", category: "Teaching Frameworks"},
+            {abbr: "CNEA", full: "Commission for Nursing Education Accreditation", def: "A newer accrediting body created by the National League for Nursing (NLN). It also accredits all levels of nursing education but emphasizes NLN core values like caring, diversity, integrity, and excellence.", category: "Organizations"},
+            {abbr: "COREQ", full: "Consolidated Criteria for Reporting Qualitative Research", def: "A 32-item checklist designed to improve the transparency, rigor, and completeness of reporting in qualitative studies, especially those involving interviews and focus groups.", category: "Research & Databases"},
+            {abbr: "CRP", full: "Culturally Responsive Pedagogy", def: "Teaching that affirms students' cultural identities and integrates their lived experiences into instruction.", category: "Teaching Frameworks"},
+            {abbr: "CRT", full: "Culturally Responsive Teaching / Critical Race Theory", def: "Teaching that acknowledges and leverages students' cultural backgrounds to enhance learning. Also refers to a theoretical framework that examines how race and racism intersect with law, society, and institutions.", category: "Teaching Frameworks"},
+            {abbr: "C-test", full: "C-test", def: "A type of language proficiency test used primarily in second language acquisition research and language assessment. It is designed to measure a learner's overall language competence, especially in reading and grammar.", category: "Assessments & Testing"},
+            {abbr: "CVI", full: "Content Validity Index", def: "A statistical measure used to assess the validity of survey or test items, based on expert ratings which ensures that items in a tool or questionnaire are relevant and representative of the construct being measured.", category: "Research & Databases"},
+            {abbr: "DEI", full: "Diversity, Equity, and Inclusion", def: "A framework and set of practices aimed at creating environments—especially in education, healthcare, and workplaces—that are fair, respectful, and representative of all people, regardless of their background.", category: "Teaching Frameworks"},
+            {abbr: "DisCrit", full: "Disability Critical Race Theory", def: "A theoretical framework that combines elements of Critical Race Theory (CRT) and Disability Studies (DS) to examine how racism and ableism intersect to shape experiences, identities, and systemic inequalities—especially in education.", category: "Teaching Frameworks"},
+            {abbr: "DNP", full: "Doctor of Nursing Practice", def: "A terminal degree in nursing practice.", category: "Degrees & Certifications"},
+            {abbr: "DSE", full: "Disability Studies in Education", def: "Challenges deficit-based models and promotes inclusive, rights-based approaches to evaluation", category: "Teaching Frameworks"},
+            {abbr: "EAL", full: "English as an Additional Language", def: "Refers to students whose primary language is not English.", category: "Language & Learning"},
+            {abbr: "EFA", full: "Exploratory Factor Analysis", def: "A statistical technique commonly used in research, especially in fields like education, psychology, nursing, and social sciences used to identify underlying relations among a set of observed variables- often used to reduce data and uncover latent constructs", category: "Research & Databases"},
+            {abbr: "EFL", full: "English as a Foreign Language", def: "English used in academic settings where it is not the native language.", category: "Language & Learning"},
+            {abbr: "ELL", full: "English Language Learners", def: "Students for whom English is not their first language, navigating academic and linguistic challenges.", category: "Language & Learning"},
+            {abbr: "ELP", full: "English Language Proficiency", def: "A measure of a student's ability to understand, speak, read, and write in English. Common in programs for English learners (ELs/ELLs) to assess and support language development.", category: "Language & Learning"},
+            {abbr: "ELs", full: "English Learners", def: "Students whose primary language is not English and who require language support to succeed academically.", category: "Language & Learning"},
+            {abbr: "ERIC", full: "Education Resources Information Center", def: "A comprehensive, searchable digital library of education research and information, sponsored by the U.S. Department of Education.", category: "Research & Databases"},
+            {abbr: "ESEA", full: "Elementary and Secondary Education Act", def: "One of the most significant federal laws in U.S. education history, designed to promote educational equity and improve access to quality education for all children, especially those from disadvantaged backgrounds.", category: "Legislation & Policy"},
+            {abbr: "ESL", full: "English as a Second Language", def: "Learners whose primary language is not English, often facing academic challenges due to language barriers.", category: "Language & Learning"},
+            {abbr: "ESP", full: "English for Specific Purposes", def: "A branch of English language teaching that focuses on helping learners develop the language skills they need for a particular field, profession, or context.", category: "Language & Learning"},
+            {abbr: "ESSA", full: "Every Student Succeeds Act", def: "The main federal education law in the United States governing K–12 public schools. It was signed into law in December 2015 by President Barack Obama, replacing the No Child Left Behind Act (NCLB) of 2002.", category: "Legislation & Policy"},
+            {abbr: "ICT", full: "Information Communication Technology", def: "Technology used for communication and information processing.", category: "Other"},
+            {abbr: "ID", full: "Interpretive Description", def: "A qualitative research methodology developed specifically for applied disciplines like nursing, where the goal is to generate practical, clinically relevant insights rather than abstract theory.", category: "Research & Databases"},
+            {abbr: "IDEA", full: "Individuals with Disabilities Education Act", def: "A landmark federal law in the United States that ensures students with disabilities receive a Free Appropriate Public Education (FAPE) tailored to their individual needs.", category: "Legislation & Policy"},
+            {abbr: "IELTS", full: "International English Language Testing System", def: "One of the world's most widely recognized and trusted English language proficiency tests, used for study, work, and migration purposes.", category: "Assessments & Testing"},
+            {abbr: "IEM", full: "Internationally Educated Midwives", def: "A nurse midwife who received education outside the country of practice.", category: "Degrees & Certifications"},
+            {abbr: "IEN", full: "Internationally Educated Nurses", def: "A nurse who received education outside the country of practice.", category: "Degrees & Certifications"},
+            {abbr: "IOM", full: "Institute of Medicine", def: "Former name for what is now called the National Academy of Medicine (NAM). It is a prestigious, non-profit organization that provides evidence-based research, policy recommendations, and guidance on health and healthcare issues in the United States.", category: "Organizations"},
+            {abbr: "JBI", full: "Joanna Briggs Institute", def: "A globally recognized organization based at the University of Adelaide in Australia, dedicated to advancing evidence-based healthcare, especially in nursing and allied health professions", category: "Organizations"},
+            {abbr: "KMO", full: "Kaiser-Meyer-Olkin", def: "The Kaiser-Meyer-Olkin (KMO) Measure of Sampling Adequacy is a statistic used in factor analysis and principal component analysis (PCA) to assess how suitable your data is for these techniques.", category: "Research & Databases"},
+            {abbr: "LASSI", full: "Learning and Study Strategies Inventory", def: "A diagnostic and prescriptive assessment tool designed to help students understand and improve their learning and study strategies. Developed by Claire Ellen Weinstein and colleagues at the University of Texas at Austin, LASSI is widely used in higher education to support academic success.", category: "Assessments & Testing"},
+            {abbr: "LM", full: "Linguistic Modification", def: "Simplifying language in test items without altering content or intent, to reduce reading load and improve comprehension.", category: "Assessments & Testing"},
+            {abbr: "LOI", full: "Language of Instruction", def: "Refers to the language used to teach students in an educational setting. It's the medium through which curriculum content, classroom interactions, textbooks, and assessments are delivered.", category: "Language & Learning"},
+            {abbr: "LOM", full: "Language other than English", def: "Refers to any language that is not English.", category: "Language & Learning"},
+            {abbr: "LPN", full: "Licensed Practical Nurse", def: "Non-degree certificate nursing", category: "Degrees & Certifications"},
+            {abbr: "LRT", full: "Linguistically Responsive Teaching", def: "Instruction that affirms and incorporates students' home languages and linguistic identities.", category: "Teaching Frameworks"},
+            {abbr: "LSI", full: "Learning Styles Inventory", def: "A tool used to assess how individuals prefer to learn, helping both students and educators tailor learning strategies to maximize effectiveness.", category: "Assessments & Testing"},
+            {abbr: "MCCI", full: "Mentors' Cultural Competence Assessment", def: "A specialized assessment tool used in nursing education to evaluate the cultural competence of clinical mentors, particularly in mentoring culturally and linguistically diverse (CALD) nursing students.", category: "Assessments & Testing"},
+            {abbr: "MCI", full: "Mentors' Competence Instrument", def: "A validated tool used to assess the competence of nurse mentors in guiding nursing students during clinical practice. It was developed to support quality mentorship and improve the clinical learning experience for students.", category: "Assessments & Testing"},
+            {abbr: "MeSH terms", full: "Medical Subject Headings terms", def: "A controlled vocabulary system developed by the U.S. National Library of Medicine (NLM). They are used to index, catalog, and search biomedical and health-related information, especially in databases like PubMed and MEDLINE", category: "Research & Databases"},
+            {abbr: "MLL", full: "Multilingual Learners", def: "Students acquiring English as an additional language, often from diverse cultural and linguistic backgrounds.", category: "Language & Learning"},
+            {abbr: "MMCI", full: "Mentors' Multicultural Competence Instrument", def: "A specialized assessment tool used in nursing education to evaluate the cultural competence of clinical mentors, particularly in mentoring culturally and linguistically diverse (CALD) nursing students.", category: "Assessments & Testing"},
+            {abbr: "MSN", full: "Master of Science in Nursing", def: "A graduate-level nursing degree.", category: "Degrees & Certifications"},
+            {abbr: "MT", full: "Machine Translation", def: "The automated process of translating text or speech from one language to another using computer algorithms. It's a key area within computational linguistics and artificial intelligence, and it's widely used in education, healthcare, and global communication.", category: "Other"},
+            {abbr: "NAEP", full: "National Assessment of Educational Progress", def: "Commonly known as The Nation's Report Card. It is the largest continuing and nationally representative assessment of what U.S. students know and can do in various subjects, including: Mathematics, Reading, Science, Writing, U.S. History, Civics, Technology and Engineering Literacy (TEL).", category: "Assessments & Testing"},
+            {abbr: "NASDSE", full: "National Association of State Directors of Special Education", def: "A professional organization that represents the state-level administrators responsible for overseeing special education programs across the United States, including U.S. territories and the Department of Defense Education Agency.", category: "Organizations"},
+            {abbr: "NCATE", full: "National Council for Accreditation of Teacher Education", def: "It was a major accrediting body in the United States responsible for ensuring the quality of teacher preparation programs in colleges and universities. In 2013, NCATE merged with the Teacher Education Accreditation Council (TEAC) to form the Council for the Accreditation of Educator Preparation (CAEP).", category: "Organizations"},
+            {abbr: "NCEO", full: "National Center on Educational Outcomes", def: "A U.S.-based organization that focuses on ensuring that students with disabilities, English learners (ELs), and English learners with disabilities are meaningfully included in instruction and assessments across the educational system.", category: "Organizations"},
+            {abbr: "NCLEX", full: "National Council Licensure Examination", def: "The standardized exam that nursing graduates must pass to become licensed nurses in the United States, Canada, and Australia. It is administered by the National Council of State Boards of Nursing (NCSBN).", category: "Assessments & Testing"},
+            {abbr: "NHS", full: "National Health Service", def: "The publicly funded healthcare system of the United Kingdom. It was established in 1948 with the goal of providing comprehensive, universal, and free healthcare at the point of delivery to all UK residents.", category: "Organizations"},
+            {abbr: "NLE", full: "Nurse Licensure Examinations", def: "A standardized national exam required for nursing graduates to become licensed professionals (Philippines)", category: "Assessments & Testing"},
+            {abbr: "NLN", full: "National League of Nursing", def: "A newer accrediting body created by the National League for Nursing (NLN). It also accredits all levels of nursing education but emphasizes NLN core values like caring, diversity, integrity, and excellence.", category: "Organizations"},
+            {abbr: "OADN", full: "Organization for Associate Degree Nursing", def: "The national voice and leading resource for community college nursing education and the Associate Degree in Nursing (ADN) pathway.", category: "Organizations"},
+            {abbr: "OBE", full: "Outcomes Based Education", def: "A student-centered educational framework that focuses on what learners are expected to achieve by the end of a learning experience. Instead of emphasizing what instructors teach, OBE emphasizes what students can actually demonstrate in terms of knowledge, skills, and attitudes.", category: "Teaching Frameworks"},
+            {abbr: "PARCC", full: "Partnership for Assessment of Readiness for College and Careers", def: "It was a consortium of U.S. states that developed standardized assessments to measure K–12 students' progress in Mathematics and English Language Arts/Literacy, aligned with the Common Core State Standards.", category: "Assessments & Testing"},
+            {abbr: "PELA", full: "Post-Enrollment English Language Assessment", def: "A screening tool administered after admission to identify support needs.", category: "Assessments & Testing"},
+            {abbr: "PEO", full: "Population-Exposure-Outcome", def: "A structured tool used to formulate research questions, especially in qualitative and observational studies within health sciences and nursing education.", category: "Research & Databases"},
+            {abbr: "PRISMA", full: "Preferred Reporting Items for Systematic Reviews and Meta-Analyses", def: "A widely used set of guidelines designed to help researchers transparently and completely report the methods and findings of systematic reviews and meta-analyses—key components of evidence-based practice in healthcare and nursing", category: "Research & Databases"},
+            {abbr: "RCT", full: "Relational-Cultural Theory / Randomized Controlled Trials", def: "A psychological and educational framework that emphasizes the central role of relationships in human development, healing, and learning. Also refers to a study design that randomly assigns participants into experimental or control groups.", category: "Research & Databases"},
+            {abbr: "SDOE", full: "Social Determinants of Education", def: "The external social, economic, and environmental factors that influence a person's ability to access, engage with, and succeed in educational settings.", category: "Teaching Frameworks"},
+            {abbr: "SDOH", full: "Social Determinants of Health", def: "The non-medical factors that influence health outcomes. They encompass the conditions in which people are born, grow, live, work, and age, as well as the broader systems and structures that shape these conditions.", category: "Other"},
+            {abbr: "SLA", full: "Second Language Acquisition", def: "Refers to the process by which people learn a language other than their native language. It's a major area of study in linguistics, education, psychology, and applied language teaching—especially relevant for English Language Learners (ELLs) in nursing and higher education.", category: "Language & Learning"},
+            {abbr: "TESOL", full: "Teaching English to Speakers of Other Languages", def: "Refers both to the field of education focused on teaching English to non-native speakers and to the certification or degree programs that prepare educators for this role.", category: "Teaching Frameworks"},
+            {abbr: "UDL", full: "Universal Design for Learning", def: "A research-based educational framework that aims to create inclusive, flexible learning environments that accommodate the diverse needs of all learners. It was developed by CAST (Center for Applied Special Technology) and is grounded in neuroscience and cognitive psychology.", category: "Teaching Frameworks"}
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let currentLetter = '';
+
+        function renderAbbreviations() {
+            const container = document.getElementById('abbreviationsList');
+            
+            let filtered = abbreviations.filter(item => {
+                const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+                const matchesSearch = currentSearch === '' || 
+                    item.abbr.toLowerCase().includes(currentSearch) ||
+                    item.full.toLowerCase().includes(currentSearch) ||
+                    item.def.toLowerCase().includes(currentSearch);
+                const matchesLetter = currentLetter === '' || item.abbr.charAt(0).toUpperCase() === currentLetter;
+                
+                return matchesCategory && matchesSearch && matchesLetter;
+            });
+
+            document.getElementById('displayCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <h3>No results found</h3>
+                        <p>Try adjusting your search or filter settings</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.sort((a, b) => a.abbr.localeCompare(b.abbr));
+
+            container.innerHTML = filtered.map(item => `
+                <div class="abbr-card">
+                    <div class="abbr-header">
+                        <div class="abbr-term">${item.abbr}</div>
+                        <div class="abbr-category">${item.category}</div>
+                    </div>
+                    <div class="abbr-full">${item.full}</div>
+                    <div class="abbr-definition">${item.def}</div>
+                </div>
+            `).join('');
+        }
+
+        function createAlphabetNav() {
+            const container = document.getElementById('alphabetNav');
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            const availableLetters = new Set(abbreviations.map(item => item.abbr.charAt(0).toUpperCase()));
+
+            container.innerHTML = alphabet.map(letter => {
+                const isAvailable = availableLetters.has(letter);
+                return `<button class="alphabet-btn ${!isAvailable ? 'disabled' : ''}" 
+                        data-letter="${letter}" 
+                        ${!isAvailable ? 'disabled' : ''}>${letter}</button>`;
+            }).join('');
+
+            container.addEventListener('click', (e) => {
+                if (e.target.classList.contains('alphabet-btn') && !e.target.classList.contains('disabled')) {
+                    document.querySelectorAll('.alphabet-btn').forEach(btn => btn.classList.remove('active'));
+                    
+                    if (currentLetter === e.target.dataset.letter) {
+                        currentLetter = '';
+                    } else {
+                        currentLetter = e.target.dataset.letter;
+                        e.target.classList.add('active');
+                    }
+                    
+                    renderAbbreviations();
+                }
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase();
+            renderAbbreviations();
+        });
+
+        document.getElementById('filterButtons').addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-btn')) {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.category;
+                renderAbbreviations();
+            }
+        });
+
+        createAlphabetNav();
+        renderAbbreviations();
+    </script>
+</body>
+</html>
